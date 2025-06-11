@@ -1,0 +1,10 @@
+<h1> Lista de Tareas</h1>
+<ul>
+  <% @tasks.each do |t| %>
+  <li>
+    <%= t.name %>
+    <%= t.description %>
+    <%= t.date %>
+  </li>
+  <% end %>
+</ul>
