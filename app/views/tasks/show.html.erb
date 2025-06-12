@@ -1,2 +1,6 @@
-<h1>Tasks#show</h1>
-<p>Find me in app/views/tasks/show.html.erb</p>
+ <H1>MI TAREA</H1>
+ <%= @task.name %>
+ <%= @task.date %>
+ <%= @task.description%>
+ <%= @task.status %>
+ <%= link_to "destroy", task_path(@task), data: {turbo_method: :delete, turbo_confirm: "Estas seguro?"}   %>

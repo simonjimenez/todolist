@@ -29,6 +29,11 @@ class TasksController < ApplicationController
   def create
     @task = Task.new(task_params)
     if @task.save
+      respond_to do |format|
+        format.turbo_stream
+        format.html {redirect_to task_path(@task)}
+
+      end
       redirect_to task_path(@task)
     else
       render :new
@@ -37,6 +42,9 @@ class TasksController < ApplicationController
   end
 
   def destroy
+    @task = Task.find(params[:id])
+    @task.destroy
+    redirect_to tasks_path
   end
 
   private
